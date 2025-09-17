@@ -11,41 +11,13 @@ function Counter() {
   const [date, setDate] = useState(0);
   const step = 1;
 
-  function stepIncrement() {
-    setCount((count) => count + step);
-  }
-
-  function stepDecrement() {
-    if (count > 1) {
-      setCount((count) => count - step);
-    } else {
-      setCount(1);
-    }
-  }
-
-  function dateIncrement() {
-    setDate((date) => date + count);
-    addDays();
-  }
-
-  function dateDecrement() {
-    if (date >= count) {
-      setDate((date) => date - count);
-    }
-    addDays();
-  }
-
   function addDays() {
     const today = new Date();
     let currentDate = today.getDate();
     let newDate = currentDate + date;
 
     today.setDate(newDate);
-
-    const options = { year: "numeric", month: "short", day: "numeric" };
-    const formattedDate = new Intl.DateTimeFormat("en-US", options).format(
-      today
-    );
+    const formattedDate = today.toDateString();
     return formattedDate;
   }
 
@@ -60,24 +32,29 @@ function Counter() {
     >
       {/* Step Counter */}
       <div className="step_counter">
-        <button onClick={stepDecrement}>-</button>
-        <span>step</span>&nbsp;
-        <span>{count}</span>
-        <button onClick={stepIncrement}>+</button>
+        <button onClick={() => setCount((count) => count - step)}>-</button>
+        <span>step: {count}</span>
+        <button onClick={() => setCount((count) => count + step)}>+</button>
       </div>
 
       {/* Date Counter */}
       <div className="date_counter">
-        <button onClick={dateDecrement}>-</button>
-        <span>counter</span>&nbsp;
-        <span>{date}</span>
-        <button onClick={dateIncrement}>+</button>
+        <button onClick={() => setDate((date) => date - count)}>-</button>
+        <span>counter: {date}</span>
+        <button onClick={() => setDate((date) => date + count)}>+</button>
       </div>
 
       {/* Display Date */}
       <div className="display_date">
         <h3>
-          {date} days from now is {addDays()}.
+          <span>
+            {date === 0
+              ? "Today is"
+              : date > 0
+              ? `${date} days from now is `
+              : `${Math.abs(date)} days ago was `}
+          </span>{" "}
+          {addDays()}.
         </h3>
       </div>
     </div>
