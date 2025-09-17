@@ -9,7 +9,6 @@ function Counter() {
   const [count, setCount] = useState(1);
   // Date Counter
   const [date, setDate] = useState(0);
-  const step = 1;
 
   function addDays() {
     const today = new Date();
@@ -32,9 +31,9 @@ function Counter() {
     >
       {/* Step Counter */}
       <div className="step_counter">
-        <button onClick={() => setCount((count) => count - step)}>-</button>
+        <button onClick={() => setCount((count) => count - 1)}>-</button>
         <span>step: {count}</span>
-        <button onClick={() => setCount((count) => count + step)}>+</button>
+        <button onClick={() => setCount((count) => count + 1)}>+</button>
       </div>
 
       {/* Date Counter */}
